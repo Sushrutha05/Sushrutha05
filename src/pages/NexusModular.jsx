@@ -1,25 +1,10 @@
-import React, { useEffect, useRef, useState, memo } from 'react';
-import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence, useMotionValue } from 'framer-motion';
+import React, { useEffect, useRef, memo } from 'react';
+import { m as Motion, useScroll, useTransform, useSpring, useInView, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Download, ChevronRight, Cpu, Zap, Settings, Activity, Layers, Target, Sparkles, Box, Shield, Gamepad2, Plus, ArrowRight, MousePointer2, Monitor, Battery, Wifi } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 
-// Optimized Mouse Position Hook
-const useMousePosition = () => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  return { x: mouseX, y: mouseY };
-};
+import { useMousePosition } from '../hooks/useMousePosition';
 
 const MagneticButton = memo(({ children, className, href, variant = "primary" }) => {
   const ref = useRef(null);
@@ -49,7 +34,7 @@ const MagneticButton = memo(({ children, className, href, variant = "primary" })
   };
 
   return (
-    <motion.a
+    <Motion.a
       ref={ref}
       href={href}
       onMouseMove={handleMouse}
@@ -58,7 +43,7 @@ const MagneticButton = memo(({ children, className, href, variant = "primary" })
       className={`px-8 py-4 rounded-full font-bold transition-all duration-300 flex items-center justify-center gap-2 ${variants[variant]} ${className}`}
     >
       {children}
-    </motion.a>
+    </Motion.a>
   );
 });
 
@@ -67,7 +52,7 @@ const BentoCard = memo(({ title, subtitle, description, icon: Icon, className = 
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <motion.div
+    <Motion.div
       ref={ref}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -89,7 +74,7 @@ const BentoCard = memo(({ title, subtitle, description, icon: Icon, className = 
         </div>
       </div>
       <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-[#ff3131] opacity-0 group-hover:opacity-100 transition-opacity animate-pulse" />
-    </motion.div>
+    </Motion.div>
   );
 });
 
@@ -104,7 +89,7 @@ const SectionWrapper = ({ children, className = "", id, dotGrid = false }) => {
 
 const LineupCard = ({ model, status, specs, image }) => {
   return (
-    <motion.div 
+    <Motion.div 
       whileHover={{ y: -10 }}
       className="flex flex-col items-center text-center p-12 rounded-[40px] bg-[#0a0a0a] border border-white/5 group hover:border-[#ff3131]/30 transition-all"
     >
@@ -119,7 +104,7 @@ const LineupCard = ({ model, status, specs, image }) => {
       <div className="flex gap-4">
         <button className="px-6 py-2 rounded-full bg-white text-black font-bold text-sm hover:bg-[#ff3131] hover:text-white transition-all">View Details</button>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 
@@ -138,7 +123,7 @@ const NexusModular = () => {
   }, []);
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
@@ -149,10 +134,12 @@ const NexusModular = () => {
         title="Nexus Modular - Custom Gamepad Design"
         description="Experience the raw power of modularity. Designed with transparent enclosures and hardware config layout structures."
         keywords="Nothing Phone, Modular Gamepad, Esports, Gaming, Hardware Prototyping"
+        image="/nexus/hero.png"
+        url="/nexus-modular"
       />
 
       {/* Nothing Style Progress Bar */}
-      <motion.div
+      <Motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-[#ff3131] z-[110] origin-left shadow-[0_0_10px_#ff3131]"
         style={{ scaleX: smoothProgress }}
       />
@@ -161,13 +148,13 @@ const NexusModular = () => {
       <nav className="fixed top-0 left-0 w-full z-[100] border-b border-white/5 bg-black/60 backdrop-blur-xl py-6">
         <div className="container mx-auto px-8 flex items-center justify-between">
           <div className="flex items-center gap-12">
-            <motion.div
+            <Motion.div
               whileHover={{ scale: 1.05 }}
               className="text-nothing text-2xl font-black tracking-tighter flex items-center gap-2 cursor-pointer"
             >
               NEXUS MODULAR
               <div className="w-1.5 h-1.5 rounded-full bg-[#ff3131] animate-pulse" />
-            </motion.div>
+            </Motion.div>
             <div className="hidden lg:flex items-center gap-8">
               {["Core", "Modularity", "Performance", "Series"].map((item) => (
                 <a key={item} href={`#${item.toLowerCase()}`} className="text-[10px] text-nothing text-[#86868b] hover:text-white transition-colors">
@@ -188,34 +175,34 @@ const NexusModular = () => {
       <section className="h-screen flex items-center justify-center relative overflow-hidden pt-20">
         <div className="absolute inset-0 dot-grid opacity-40 pointer-events-none" />
         <div className="container mx-auto px-8 relative z-20 flex flex-col items-center text-center">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 px-4 py-1 border border-[#ff3131]/30 rounded-full bg-[#ff3131]/5 text-[#ff3131] text-[10px] text-nothing"
           >
             Hardware Prototyping Concept
-          </motion.div>
+          </Motion.div>
           
           <h1 className="text-7xl md:text-[140px] font-black tracking-tighter leading-[0.85] mb-12 flex flex-col">
-            <motion.span 
+            <Motion.span 
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.2 }}
               className="text-nothing"
             >
               NEXUS
-            </motion.span>
-            <motion.span 
+            </Motion.span>
+            <Motion.span 
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.4 }}
               className="text-[#86868b]"
             >
               MODULAR
-            </motion.span>
+            </Motion.span>
           </h1>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
@@ -224,7 +211,7 @@ const NexusModular = () => {
             PROTOTYPE STUDY. <br /> 
             TRANSPARENT DESIGN. <br />
             HOT-SWAPPABLE MODULES.
-          </motion.p>
+          </Motion.p>
 
           <div className="flex flex-col md:flex-row items-center gap-8">
             <MagneticButton href="https://github.com/Sushrutha05/Nexus-Gamepad" variant="primary" className="rounded-2xl px-12 py-6 text-xl">
@@ -237,7 +224,7 @@ const NexusModular = () => {
         </div>
 
         {/* Floating Hero Product */}
-        <motion.div
+        <Motion.div
           style={{ 
             y: useTransform(scrollYProgress, [0, 0.2], [0, -200]),
             rotateX: useTransform(mouseY, [0, 1000], [5, -5]),
@@ -246,7 +233,7 @@ const NexusModular = () => {
           className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-[120%] md:w-[70%] pointer-events-none opacity-40 mix-blend-screen"
         >
           <img src="/nexus/hero.png" alt="Nexus Hero" className="w-full h-auto" />
-        </motion.div>
+        </Motion.div>
       </section>
 
       {/* Bento Grid - Core Features */}
@@ -294,7 +281,7 @@ const NexusModular = () => {
             >
                <div className="flex gap-4 mt-8">
                   {[...Array(12)].map((_, i) => (
-                    <motion.div 
+                    <Motion.div 
                       key={i}
                       animate={{ height: [20, 60, 30, 80, 20] }}
                       transition={{ duration: 1, delay: i * 0.1, repeat: Infinity }}
@@ -371,7 +358,7 @@ const NexusModular = () => {
                 </div>
                 <h4 className="text-nothing text-4xl font-bold mb-12">Modular <br /> Architecture.</h4>
                 <div className="relative h-[400px]">
-                  <motion.img 
+                  <Motion.img 
                     whileHover={{ scale: 1.05, rotate: 5 }}
                     src="/nexus/modules.png" 
                     className="h-full mx-auto drop-shadow-[0_0_100px_rgba(255,49,49,0.2)]" 
@@ -388,18 +375,18 @@ const NexusModular = () => {
       {/* Final CTA - Minimalist Apple/Nothing style */}
       <SectionWrapper className="bg-white text-black py-64">
         <div className="container mx-auto px-8 text-center">
-          <motion.h2 
+          <Motion.h2 
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             className="text-6xl md:text-[180px] font-black tracking-tighter mb-20 leading-[0.8] uppercase italic"
           >
             Open <br /> Design.
-          </motion.h2>
+          </Motion.h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-12">
              <a href="https://github.com/Sushrutha05/Nexus-Gamepad" className="px-20 py-8 bg-black text-white rounded-none font-bold text-3xl hover:bg-[#ff3131] transition-all text-nothing text-center inline-block">
                View Code
              </a>
-             <Link to="/work" className="text-3xl font-bold hover:text-[#ff3131] transition-all underline decoration-2 underline-offset-8">
+             <Link to="/projects" className="text-3xl font-bold hover:text-[#ff3131] transition-all underline decoration-2 underline-offset-8">
                Back to Projects
              </Link>
           </div>
@@ -451,7 +438,7 @@ const NexusModular = () => {
           </div>
         </div>
       </footer>
-    </motion.div>
+    </Motion.div>
   );
 };
 

@@ -1,22 +1,28 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { SiteConfig } from '../src/config/site-config.js';
+import { siteConfig } from '../src/data/siteConfig.js';
+import { getAllProjects } from '../src/data/projects.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, '../public');
-const SITE_URL = SiteConfig.metadata.siteUrl.replace(/\/$/, '');
+const SITE_URL = siteConfig.metadata.siteUrl.replace(/\/$/, '');
 
-const routes = [
+const primaryRoutes = [
     '/',
-    '/work',
-    '/certifications',
+    '/projects',
+    '/about',
     '/contact'
 ];
 
-const projects = SiteConfig.projects.map(p => `/projects/${p.id}`);
+const projectRoutes = getAllProjects().map((p) => `/projects/${p.id}`);
 
-const allRoutes = [...routes, ...projects];
+const legacyRoutes = [
+    '/naadswar-premium',
+    '/nexus-modular'
+];
+
+const allRoutes = [...new Set([...primaryRoutes, ...projectRoutes, ...legacyRoutes])];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

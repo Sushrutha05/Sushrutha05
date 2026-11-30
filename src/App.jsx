@@ -1,81 +1,65 @@
-import React, { Suspense, useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { LazyMotion, domAnimation } from 'framer-motion';
-import Header from './components/layout/Header';
-import Footer from './components/layout/Footer';
-import Home from './pages/Home';
 
-// Lazy load components
-const ParticleCanvas = React.lazy(() => import('./components/ui/ParticleCanvas'));
-const CursorGlow = React.lazy(() => import('./components/ui/CursorGlow'));
-const Work = React.lazy(() => import('./pages/Work'));
-const Certifications = React.lazy(() => import('./pages/Certifications'));
-const Contact = React.lazy(() => import('./pages/Contact'));
-const ProjectPage = React.lazy(() => import('./pages/ProjectPage'));
-const NaadSwarPremium = React.lazy(() => import('./pages/NaadSwarPremium'));
-const NexusModular = React.lazy(() => import('./pages/NexusModular'));
+// Primary pages
+import HomePage from './pages/HomePage';
+const ProjectsPage      = React.lazy(() => import('./pages/ProjectsPage'));
+const AboutPage         = React.lazy(() => import('./pages/AboutPage'));
+const ContactPage       = React.lazy(() => import('./pages/ContactPage'));
 
-// Scroll to top on route change
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-};
+// Dedicated dynamic project detail page
+const ProjectDetailPage = React.lazy(() => import('./pages/ProjectDetailPage'));
 
-const MainContent = () => {
-  const { pathname } = useLocation();
-  const isPremiumPage = pathname === '/naadswar-premium' || pathname === '/nexus-modular';
-  const [mountEffects, setMountEffects] = useState(false);
+// Legacy full-page experiences (self-contained, no shared chrome)
+const NaadSwarPremium   = React.lazy(() => import('./pages/NaadSwarPremium'));
+const NexusModular      = React.lazy(() => import('./pages/NexusModular'));
 
-  useEffect(() => {
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    if (!isMobile) {
-      const timer = setTimeout(() => {
-        setMountEffects(true);
-      }, 1200);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+// Fallback 404 page
+const NotFoundPage      = React.lazy(() => import('./pages/NotFoundPage'));
 
-  return (
-    <div className="antialiased overflow-x-hidden min-h-screen">
-      {mountEffects && (
-        <Suspense fallback={null}>
-          <ParticleCanvas />
-          <CursorGlow />
-        </Suspense>
-      )}
-      
-      {!isPremiumPage && <Header />}
+import { ThemeProvider } from './context/ThemeContext';
 
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-machine-accent">Loading...</div>}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/certifications" element={<Certifications />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/projects/:id" element={<ProjectPage />} />
-          <Route path="/naadswar-premium" element={<NaadSwarPremium />} />
-          <Route path="/nexus-modular" element={<NexusModular />} />
-        </Routes>
-      </Suspense>
-
-      {!isPremiumPage && <Footer />}
+const PageLoader = () => (
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F4EF] dark:bg-[#131311] text-[#5E5E5A] dark:text-[#A09D94] font-mono text-xs uppercase tracking-wider">
+        Loading...
     </div>
-  );
-};
+);
+
+const MainContent = () => (
+    <div className="min-h-screen bg-[#F5F4EF] dark:bg-[#131311] text-[#111111] dark:text-[#E8E6DF] transition-colors duration-250">
+        <Suspense fallback={<PageLoader />}>
+            <Routes>
+                {/* Primary navigation routes */}
+                <Route path="/"                      element={<HomePage />} />
+                <Route path="/projects"              element={<ProjectsPage />} />
+                <Route path="/about"                 element={<AboutPage />} />
+                <Route path="/contact"               element={<ContactPage />} />
+
+                {/* Dedicated case study page for individual projects */}
+                <Route path="/projects/:id"          element={<ProjectDetailPage />} />
+
+                {/* Legacy full-page experiences */}
+                <Route path="/naadswar-premium"      element={<NaadSwarPremium />} />
+                <Route path="/nexus-modular"         element={<NexusModular />} />
+
+                {/* 404 catch-all */}
+                <Route path="*"                      element={<NotFoundPage />} />
+            </Routes>
+        </Suspense>
+    </div>
+);
 
 function App() {
-  return (
-    <Router>
-      <ScrollToTop />
-      <LazyMotion features={domAnimation} strict>
-        <MainContent />
-      </LazyMotion>
-    </Router>
-  );
+    return (
+        <ThemeProvider>
+            <Router>
+                <LazyMotion features={domAnimation} strict>
+                    <MainContent />
+                </LazyMotion>
+            </Router>
+        </ThemeProvider>
+    );
 }
 
 export default App;

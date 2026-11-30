@@ -1,175 +1,192 @@
 @import "tailwindcss";
 @import "@fontsource/inter";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-    --font-sans: 'IBM Plex Sans', 'Inter', sans-serif;
-    --font-display: 'IBM Plex Sans', 'Inter', sans-serif;
-    --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    /* ─── Linen & Logic / Earthy CS Theme Colors ─── */
+    --color-surface:        #F5F4EF;
+    --color-surface-panel:  #ECEBE5;
+    --color-surface-card:   #FAFAF8;
+    --color-primary:        #111111;
+    --color-secondary:      #5E5E5A;
+    --color-border-crisp:   #D0CFC8;
+    --color-olive:          #6B705C;
+    --color-dark-panel:     #111111;
 
-    --color-machine-black: #0F1115; /* Primary Background: Deep Charcoal */
-    --color-machine-dark: #141821; /* Secondary Surface/BG: Rich Graphite */
-    --color-machine-surface: #1B212E; /* Secondary Surface: Slate Gray */
-    --color-machine-plate: #151A24; /* Secondary Surface: Dark Steel Blue */
-    --color-machine-border: #2E3748; /* Cool Steel Blue Border */
-    --color-machine-platinum: #D1D5DB; /* Muted Text */
-    --color-machine-chrome: #F3F4F6; /* Primary Light Text */
-    --color-machine-accent: #38BDF8; /* Primary Accent: Soft Cyan / Muted Electric Blue */
-    --color-machine-accent-amber: #F59E0B; /* Secondary Accent: Warm Amber for highlights */
-    --color-machine-grid: rgba(46, 55, 72, 0.15); /* Blueprint grid color */
+    /* ─── Fonts ─── */
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    --font-display: 'Newsreader', Georgia, serif;
 
-    --animate-fade-in: fadeIn 0.8s ease-out forwards;
-    --animate-slide-up: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    /* ─── Color System ─── */
+    --color-bg-base:      #F5F4EF;
+    --color-bg-elevated:  #ECEBE5;
+    --color-bg-surface:   #FAFAF8;
+    --color-bg-overlay:   #E2DDD4;
+
+    /* Border */
+    --color-border:       #D0CFC8;
+    --color-border-hover: #111111;
+    --color-border-subtle:#E2DDD4;
+
+    /* Text */
+    --color-text-primary: #111111;
+    --color-text-secondary:#5E5E5A;
+    --color-text-muted:   #7E756F;
+    --color-text-faint:   #A09890;
+
+    /* Accent */
+    --color-accent:       #6B705C;
+    --color-accent-light: #8C7B6D;
+    --color-accent-dim:   rgba(107, 112, 92, 0.12);
+
+    /* ─── Animation Easing & Keyframes ─── */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --animate-fade-in: fadeIn 0.8s var(--ease-out-expo) forwards;
 
     @keyframes fadeIn {
-        0% {
-            opacity: 0;
-        }
-
-        100% {
-            opacity: 1;
-        }
-    }
-
-    @keyframes slideUp {
-        0% {
-            transform: translateY(12px);
-            opacity: 0;
-        }
-
-        100% {
-            transform: translateY(0);
-            opacity: 1;
-        }
+        from { opacity: 0; }
+        to   { opacity: 1; }
     }
 }
 
+/* ─────────────────────────────────────────────
+   Base Layer
+───────────────────────────────────────────── */
 @layer base {
-    body {
-        background-color: var(--color-machine-black);
-        color: var(--color-machine-platinum);
-        font-family: var(--font-sans);
-        @apply antialiased overflow-x-hidden;
-        cursor: default;
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        background-color: #F5F4EF;
+        color: #111111;
+        transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: var(--font-display);
-        @apply tracking-tight text-white font-semibold;
+    html.dark {
+        background-color: #131311;
+        color: #E8E6DF;
+        color-scheme: dark;
+
+        --color-bg-base:        #131311;
+        --color-bg-elevated:    #1C1C19;
+        --color-bg-surface:     #22221F;
+        --color-bg-overlay:     #2D2D29;
+        --color-surface:        #131311;
+        --color-surface-panel:  #1C1C19;
+        --color-surface-card:   #22221F;
+
+        --color-border:         #2D2D29;
+        --color-border-crisp:   #2D2D29;
+        --color-border-hover:   #E8E6DF;
+        --color-border-subtle:  #252522;
+
+        --color-text-primary:   #E8E6DF;
+        --color-text-secondary: #A09D94;
+        --color-text-muted:     #807D75;
+        --color-text-faint:     #626059;
+        --color-primary:        #E8E6DF;
+        --color-secondary:      #A09D94;
+
+        --color-accent:         #8F967D;
+        --color-accent-light:   #A5AC95;
+        --color-accent-dim:     rgba(143, 150, 125, 0.15);
+        --color-olive:          #8F967D;
+        --color-dark-panel:     #1C1C19;
+    }
+
+    body {
+        background-color: #F5F4EF;
+        color: #111111;
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        @apply antialiased overflow-x-hidden;
+        cursor: default;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+        background-color: #131311;
+        color: #E8E6DF;
+    }
+
+    p { color: #5E5E5A; }
+    html.dark p { color: #A09D94; }
+
+    a {
+        color: inherit;
+        text-decoration: none;
     }
 
     ::selection {
-        background-color: rgba(56, 189, 248, 0.2);
-        color: white;
+        background-color: #111111;
+        color: #F5F4EF;
+    }
+
+    html.dark ::selection {
+        background-color: #E8E6DF;
+        color: #131311;
+    }
+
+    /* Focus styles — visible but on-brand */
+    :focus-visible {
+        outline: 2px solid #6B705C;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    html.dark :focus-visible {
+        outline-color: #8F967D;
     }
 }
 
+/* ─────────────────────────────────────────────
+   Utilities
+───────────────────────────────────────────── */
 @layer utilities {
-    /* Workbench layout styling */
-    .lab-panel {
-        background-color: var(--color-machine-dark);
-        border: 1px solid var(--color-machine-border);
-        position: relative;
+    /* ── Legacy full-page experience utilities ── */
+    .glass-panel {
+        background-color: rgba(15, 15, 15, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
 
-    .lab-panel-hover {
-        @apply transition-all duration-300;
+    .dot-grid {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+        background-size: 24px 24px;
     }
 
-    .lab-panel-hover:hover {
-        border-color: var(--color-machine-accent);
-        box-shadow: 0 0 15px rgba(56, 189, 248, 0.05);
+    .text-nothing {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
     }
 
-    /* Muted text glow */
-    .text-glow-subtle {
-        text-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+    .bg-gradient-radial {
+        background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
     }
 
-    .text-glow-amber {
-        text-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
-    }
-
-    /* Subtle blueprint style background grid */
-    .blueprint-grid {
-        background-image: linear-gradient(to right, var(--color-machine-grid) 1px, transparent 1px),
-                          linear-gradient(to bottom, var(--color-machine-grid) 1px, transparent 1px);
-        background-size: 32px 32px;
-    }
-
-    /* Blueprint divider line */
-    .blueprint-divider {
-        height: 1px;
-        background: linear-gradient(to right, 
-            transparent 0%, 
-            var(--color-machine-border) 10%, 
-            var(--color-machine-border) 90%, 
-            transparent 100%
-        );
-        position: relative;
-    }
-
-    .blueprint-divider::after {
-        content: '';
-        position: absolute;
-        top: -3px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 7px;
-        height: 7px;
-        background-color: var(--color-machine-accent);
-        border-radius: 50%;
-    }
-
-    .blueprint-divider-amber::after {
-        background-color: var(--color-machine-accent-amber);
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
     }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-}
+/* ─────────────────────────────────────────────
+   Global
+───────────────────────────────────────────── */
 
-::-webkit-scrollbar-track {
-    background-color: var(--color-machine-black);
-}
-
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background-color: var(--color-bg-base); }
 ::-webkit-scrollbar-thumb {
-    background-color: var(--color-machine-border);
+    background-color: var(--color-border);
     border-radius: 3px;
-    transition: background-color 0.2s;
 }
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-machine-accent);
-}
-
-/* Smooth Scrolling */
-html {
-    scroll-behavior: smooth;
-}
-
-.cursor-glow {
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-    transition: width 0.3s, height 0.3s, background 0.3s;
-    mix-blend-mode: screen;
-}
-
-.cursor-glow.active {
-    width: 80px;
-    height: 80px;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
-}
+::-webkit-scrollbar-thumb:hover { background-color: var(--color-border-hover); }

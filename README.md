@@ -28,7 +28,7 @@
         </div>
         
 [![GitHub](https://img.shields.io/badge/GitHub-Sushrutha05-6366f1?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sushrutha05)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-6366f1?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sushrutha-nayak-528775293/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-6366f1?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sushruthanayak)
 [![Email](https://img.shields.io/badge/Email-Contact-6366f1?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sushruthavn@gmail.com)
 
 ![Profile Views](https://visitor-badge.laobi.icu/badge?page_id=Sushrutha05.Sushrutha05&color=6366f1)
@@ -287,7 +287,7 @@
       <a href="https://github.com/Sushrutha05">
         <img src="https://img.shields.io/badge/GitHub-Follow-6366f1?style=for-the-badge&logo=github&logoColor=white" />
       </a>
-      <a href="https://www.linkedin.com/in/sushrutha-nayak-528775293/">
+      <a href="https://linkedin.com/in/sushruthanayak">
         <img src="https://img.shields.io/badge/LinkedIn-Connect-6366f1?style=for-the-badge&logo=linkedin&logoColor=white" />
       </a>
       <a href="mailto:sushruthavn@gmail.com">
