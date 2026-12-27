@@ -1,28 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { siteConfig } from '../src/data/siteConfig.js';
-import { getAllProjects } from '../src/data/projects.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, '../public');
-const SITE_URL = siteConfig.metadata.siteUrl.replace(/\/$/, '');
+const SITE_URL = 'https://sushrutha05.vercel.app';
 
-const primaryRoutes = [
-    '/',
-    '/projects',
-    '/about',
-    '/contact'
-];
-
-const projectRoutes = getAllProjects().map((p) => `/projects/${p.id}`);
-
-const legacyRoutes = [
-    '/naadswar-premium',
-    '/nexus-modular'
-];
-
-const allRoutes = [...new Set([...primaryRoutes, ...projectRoutes, ...legacyRoutes])];
+const allRoutes = ['/'];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -30,7 +14,7 @@ ${allRoutes.map(route => `  <url>
     <loc>${SITE_URL}${route}</loc>
     <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>${route === '/' ? '1.0' : '0.8'}</priority>
+    <priority>1.0</priority>
   </url>`).join('\n')}
 </urlset>`;
 
