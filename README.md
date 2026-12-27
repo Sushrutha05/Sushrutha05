@@ -7,7 +7,7 @@ I'm a Computer Science Engineering student at MITE in Karnataka, India (2023 to 
 
 I'm looking for software, systems and infrastructure roles for 2026/2027.
 
-**[Portfolio](https://sushrutha05.vercel.app)** &nbsp;&nbsp; **[Résumé](https://sushrutha05.vercel.app/Sushrutha-Resume.pdf)** &nbsp;&nbsp; **[LinkedIn](https://linkedin.com/in/sushruthanayak)** &nbsp;&nbsp; **[Email](mailto:sushruthavn@gmail.com)**
+**[Portfolio](https://sushrutha.is-a.dev)** &nbsp;&nbsp; **[Résumé](https://sushrutha.is-a.dev/Sushrutha-Resume.pdf)** &nbsp;&nbsp; **[LinkedIn](https://linkedin.com/in/sushruthanayak)** &nbsp;&nbsp; **[Email](mailto:sushruthavn@gmail.com)**
 
 ## Things I've built
 
